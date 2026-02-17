@@ -9,7 +9,7 @@ import miami from "@/app/assets/images/places/Miami.jpg"
 import newYork from "@/app/assets/images/places/NewYork.jpg"
 import paris from "@/app/assets/images/places/Paris.jpg"
 import rio from "@/app/assets/images/places/RioDeJaneiro.webp"
-import roma from "@/app/assets/images/places/Roma.avif"
+// import roma from "@/app/assets/images/places/Roma.avif"
 import { cn } from "@/lib/utils"
 
 const destinations = [
@@ -20,10 +20,11 @@ const destinations = [
   { name: "New York", image: newYork, flag: "🇺🇸" },
   { name: "París", image: paris, flag: "🇫🇷" },
   { name: "Rio de Janeiro", image: rio, flag: "🇧🇷" },
-  { name: "Roma", image: roma, flag: "🇮🇹" },
+  { name: "Roma", image: paris, flag: "🇮🇹" }, // Replaced AVIF with Paris temporarily
 ]
 
 export function FloatingDestinations() {
+  const [mounted, setMounted] = useState(false)
   const [rotation, setRotation] = useState(0)
   const requestRef = useRef<number>(0)
   const previousTimeRef = useRef<number>(0)
@@ -44,9 +45,12 @@ export function FloatingDestinations() {
   }
 
   useEffect(() => {
+    setMounted(true)
     requestRef.current = requestAnimationFrame(animate)
     return () => cancelAnimationFrame(requestRef.current)
   }, [])
+
+  if (!mounted) return null
 
   return (
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-visible">
